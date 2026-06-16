@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Service Request Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>City Service Request Dashboard</h1>
+        <button id="newRequestBtn">+ New Request</button>
+    </header>
+
+    <main>
+        <div class="filter-bar">
+            <label for="statusFilter">Filter by Status:</label>
+            <select id="statusFilter">
+                <option value="">All</option>
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="requestsBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="modal" class="modal-overlay">
+        <div class="modal-card">
+            <h2>Submit Service Request</h2>
+            <form id="requestForm">
+                <label for="title">Title</label>
+                <input type="text" id="title" required placeholder="e.g., Graffiti at 3rd and Main">
+
+                <label for="description">Description</label>
+                <textarea id="description" required placeholder="Provide details about the issue..." rows="4"></textarea>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">-- Select --</option>
+                    <option value="Pothole">Pothole</option>
+                    <option value="Graffiti">Graffiti</option>
+                    <option value="Streetlight">Streetlight</option>
+                    <option value="Park">Park</option>
+                    <option value="Sanitation">Sanitation</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelBtn">Cancel</button>
+                    <button type="submit" id="submitBtn">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #f4f6f9;
+    color: #1a1a2e;
+    line-height: 1.5;
+}
+
+header {
+    background: #1a73e8;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+#newRequestBtn {
+    background: #fff;
+    color: #1a73e8;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#newRequestBtn:hover {
+    background: #e8f0fe;
+}
+
+main {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.filter-bar {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.filter-bar label {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+#statusFilter {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+thead tr {
+    background: #eef1f5;
+}
+
+th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #555;
+}
+
+td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+tbody tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+tbody tr:hover {
+    background: #f0f4ff;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-badge.open {
+    background: #e6f4ea;
+    color: #1e7e34;
+}
+
+.status-badge.in-progress {
+    background: #fef7e0;
+    color: #b06000;
+}
+
+.status-badge.resolved {
+    background: #e8eaed;
+    color: #5f6368;
+}
+
+td .action-btn {
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-right: 0.35rem;
+    transition: background 0.15s;
+}
+
+td .action-btn:hover {
+    background: #f0f0f0;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 2rem;
+    color: #888;
+    font-style: italic;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 520px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.modal-card h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.2rem;
+}
+
+.modal-card label {
+    display: block;
+    font-weight: 500;
+    margin: 0.75rem 0 0.3rem;
+    font-size: 0.9rem;
+}
+
+.modal-card input,
+.modal-card textarea,
+.modal-card select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.modal-card textarea {
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.modal-actions button {
+    padding: 0.55rem 1.3rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+}
+
+#cancelBtn {
+    background: #e8eaed;
+    color: #333;
+}
+
+#cancelBtn:hover {
+    background: #d2d5d9;
+}
+
+#submitBtn {
+    background: #1a73e8;
+    color: #fff;
+}
+
+#submitBtn:hover {
+    background: #1558b0;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+    }
+    main {
+        margin: 1rem auto;
+        padding: 0 1rem;
+    }
+}
